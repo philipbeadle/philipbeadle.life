@@ -5,12 +5,12 @@ interface Props {
   description?: string;
 }
 const {
-  title = 'Philip Beadle — Building the operating system for the energy transformation',
-  description = 'Founder of AgenticScale.ai and its AgenticGrid.ai platform. Co-founder of AgenticGrid Foundation. Five years on the Holochain core team. AI-powered simulations that let every stakeholder in the energy transformation work together.',
+  title = 'Philip Beadle: AI agents for the energy system',
+  description = "Philip Beadle builds AI agents that work on Australia's electricity system, among them Tessa Holt, AgenticGrid's AI energy analyst.",
 } = Astro.props;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en-AU">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,6 +22,7 @@ const {
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://philipbeadle.life/" />
+    <meta property="og:image" content="https://philipbeadle.life/media/hero.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/png" href="/avatar.png" />
     <link rel="apple-touch-icon" href="/avatar.png" />
@@ -40,7 +41,7 @@ const {
               }
             });
           },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
         );
 
         const reveal = (el) => {
@@ -51,10 +52,27 @@ const {
           io.observe(el);
         };
 
+        // Clips play only while on screen; reduced motion and save-data get the stills
+        const clips = [...document.querySelectorAll('[data-clip]')];
+        const toggle = document.querySelector('[data-clip-toggle]');
+        let paused = reduce || !!(navigator.connection && navigator.connection.saveData);
+        const seen = new Set();
+        const sync = (v) => (!paused && seen.has(v) ? v.play().catch(() => {}) : v.pause());
+        const vo = new IntersectionObserver(
+          (es) => es.forEach((e) => { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); sync(e.target); }),
+          { threshold: 0.15 }
+        );
+        clips.forEach((v) => { v.muted = true; vo.observe(v); });
+        if (toggle) {
+          const label = () => (toggle.textContent = paused ? 'Play film' : 'Pause film');
+          label();
+          toggle.addEventListener('click', () => { paused = !paused; label(); clips.forEach(sync); });
+        }
+
         // Single elements
         document.querySelectorAll('[data-reveal]').forEach(reveal);
 
-        // Staggered groups — direct children animate in sequence
+        // Staggered groups: direct children animate in sequence
         document.querySelectorAll('[data-reveal-stagger]').forEach((group) => {
           Array.from(group.children).forEach((child, i) => {
             child.classList.add('reveal');

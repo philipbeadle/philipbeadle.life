@@ -1,0 +1,44 @@
+---
+import { TESSA } from '../data/site';
+const stages = [
+  { t: 'Comprehend', b: 'The agent makes something you can watch, walk through or drive: a film, a town, a screen. Somebody goes through it end to end before anyone argues about it.' },
+  { t: 'Validate', b: 'Every result gets a second opinion from a method we did not write. Then a named expert says where it is wrong, in their own words.' },
+  { t: 'Evolve', b: 'A correction becomes a change to the agent, with a check that failed before and passes after. This is the stage that compounds.' },
+  { t: 'Communicate', b: 'The work goes to the people it is about, in the form each will take, with one question: tell us where this is wrong.' },
+];
+---
+<section id="loop" class="relative border-t border-bone-400/10 py-28 sm:py-36">
+  <div class="mx-auto max-w-wide px-6 sm:px-10">
+    <div class="max-w-narrow" data-reveal>
+      <p class="eyebrow">How we work with experts</p>
+      <h2 class="display-h2 mt-6">The agent makes the work. The experts make the agent.</h2>
+      <p class="body-lg mt-8">
+        An agent's answer is only as good as the loop around it. Ours is CVEC: comprehend, validate, evolve,
+        communicate. Agents produce the models, the papers and the films. The people who know the system check them,
+        and what they correct changes the agent for every question after that.
+      </p>
+    </div>
+    <ol class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-bone-400/10 bg-bone-400/10 sm:grid-cols-2 lg:grid-cols-4" data-reveal-stagger>
+      {stages.map((s, i) => (
+        <li class="bg-ink-900 p-8">
+          <span class="font-mono text-[11px] tracking-widest text-mint">{i + 1}</span>
+          <h3 class="mt-4 font-display text-xl tracking-tight text-bone-50">{s.t}</h3>
+          <p class="body mt-4 text-sm">{s.b}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="mt-16 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-12" data-reveal>
+      <h3 class="display-h3">Rules we hold an energy agent to</h3>
+      <ul class="space-y-4 text-lg text-bone-100">
+        <li>No claim without its source.</li>
+        <li>Every number comes with its time.</li>
+        <li>“I don't know” comes before a guess.</li>
+        <li>A figure that leaves us has been worked out twice.</li>
+        <li>People are credited by name.</li>
+      </ul>
+    </div>
+    <div class="mt-12" data-reveal>
+      <a href={`${TESSA}/how-she-works`} target="_blank" rel="noopener" class="pill-outline">How Tessa works, stage by stage</a>
+    </div>
+  </div>
+</section>
