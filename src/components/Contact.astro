@@ -1,5 +1,5 @@
 ---
-import { EMAIL, LINKEDIN, TESSA } from '../data/site';
+import { EMAIL, LINKEDIN } from '../data/site';
 const channels = [
   { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}`, external: false },
   { label: 'LinkedIn', value: 'linkedin.com/in/philipbeadle', href: LINKEDIN, external: true },
@@ -36,7 +36,7 @@ const channels = [
     </div>
 
     <div class="mt-12 flex flex-wrap items-center justify-center gap-4">
-      <a href={TESSA} target="_blank" rel="noopener" class="pill">Meet Tessa</a>
+      <a href={`mailto:${EMAIL}`} class="pill">Email me</a>
       <a href="#top" class="pill-outline">Back to top</a>
     </div>
   </div>

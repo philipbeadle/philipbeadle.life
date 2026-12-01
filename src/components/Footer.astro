@@ -1,5 +1,5 @@
 ---
-import { clips, EMAIL, TESSA, RACE } from '../data/site';
+import { clips, EMAIL, RACE } from '../data/site';
 const year = new Date().getFullYear();
 ---
 <footer class="border-t border-bone-400/10 bg-ink-900">
@@ -11,7 +11,6 @@ const year = new Date().getFullYear();
       </div>
       <p class="body mt-6 text-sm">AI agents for the energy system. AgenticGrid is AgenticScale's work on electricity networks.</p>
       <ul class="mt-6 space-y-3 text-sm">
-        <li><a href={TESSA} target="_blank" rel="noopener" class="text-bone-200 hover:text-mint">Tessa Holt</a></li>
         <li><a href={RACE} target="_blank" rel="noopener" class="text-bone-200 hover:text-mint">RACE for 2030 project</a></li>
         <li><a href="https://www.agenticscale.ai" target="_blank" rel="noopener" class="text-bone-200 hover:text-mint">AgenticScale.ai</a></li>
         <li><a href={`mailto:${EMAIL}`} class="text-bone-200 hover:text-mint">{EMAIL}</a></li>

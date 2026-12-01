@@ -6,7 +6,7 @@ export const RACE =
   'https://www.racefor2030.com.au/project/agenticgrid-ai-breaking-the-barriers-with-ai-assisted-energy-modelling/';
 
 // Captions and credits travel with each picture. They are the ones cleared for Tessa's public pages:
-// keep them word for word (web/public/media.json in her repo).
+// keep the credits word for word (web/public/media.json in her repo).
 export const clips = {
   hero: {
     place: 'Salisbury, Adelaide',
@@ -30,7 +30,7 @@ export const clips = {
   },
   lightson: {
     place: 'Broken Hill',
-    caption: "On foot in Tessa's model of the town.",
+    caption: "On foot in the model of the town.",
     alt: 'A street in an outback town at eye level, with houses, power poles and wires under a blue sky.',
     credit:
       'Aerial photographs NSW Spatial Services (CC BY 4.0); elevation Geoscience Australia (CC BY 4.0); roads and buildings Overture Maps and © OpenStreetMap contributors.',

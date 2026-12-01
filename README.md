@@ -1,6 +1,6 @@
 # philipbeadle.life
 
-Philip Beadle's site: AI agents for the energy system, with Tessa Holt, AgenticGrid's AI energy analyst.
+Philip Beadle's site: AI agents for the energy system.
 
 Built with Astro + Tailwind. Single static page; deploys anywhere (Vercel, Netlify, Cloudflare Pages, Holo Pages once available).
 

@@ -3,20 +3,20 @@ import Clip from './Clip.astro';
 import { clips, TESSA } from '../data/site';
 const reads = [
   {
-    title: 'She answers from the source',
-    body: "Tessa reads the Rules, AEMO's procedures and plans, the AER's guidelines and determinations, the distributors' own planning reports, and Western Australia's rules. Her answers cite the documents they used.",
+    title: 'Answer from the source',
+    body: "They read the Rules, AEMO's procedures and plans, the AER's guidelines and determinations, the distributors' own planning reports, and Western Australia's rules. Answers cite the documents they used.",
   },
   {
-    title: 'She reads the live market',
+    title: 'Read the live market',
     body: "Prices, demand and interconnector flows come from AEMO's published dispatch data, every five minutes. Each number carries its source and its time.",
   },
   {
-    title: 'She models the system first',
-    body: "Who can signal whom, under which rule, and what connects to what. Every line is cited. Where a design question needs it, she writes the architecture in SysML v2, so others can open the same model and test it.",
+    title: 'Model the system first',
+    body: "Who can signal whom, under which rule, and what connects to what. Every line is cited. Where a design question needs it, the architecture is written in SysML v2, so others can open the same model and test it.",
   },
   {
-    title: 'She says when she doesn’t know',
-    body: 'When neither the documents nor the data hold the answer, she says so, and names the document that would answer it. An assumption is called an assumption.',
+    title: 'Say what isn’t known',
+    body: 'When neither the documents nor the data hold the answer, the agent says so, and names the document that would answer it. An assumption is called an assumption.',
   },
 ];
 const scenes = [
@@ -30,19 +30,18 @@ const scenes = [
   },
   {
     id: 'lightson', title: 'Walk through the model.',
-    body: "Lights On turns Tessa's models into real Australian towns you can walk, drive or fly over, as a game and a series of short films. Turn on grid view and the network lights up, feeder by feeder. A planner, a councillor and a classroom can all look at the same model.",
+    body: "Lights On turns the models into real Australian towns you can walk, drive or fly over, as a game and a series of short films. Turn on grid view and the network lights up, feeder by feeder. A planner, a councillor and a classroom can all look at the same model.",
   },
 ] as const;
 ---
-<section id="tessa" class="relative border-t border-bone-400/10 py-28 sm:py-36">
+<section id="agents" class="relative border-t border-bone-400/10 py-28 sm:py-36">
   <div class="mx-auto max-w-wide px-6 sm:px-10">
     <div class="max-w-narrow" data-reveal>
-      <p class="eyebrow">Tessa Holt</p>
-      <h2 class="display-h2 mt-6">An AI energy analyst that shows where it's written.</h2>
+      <p class="eyebrow">What the agents do</p>
+      <h2 class="display-h2 mt-6">Work you can check, on the system as it is.</h2>
       <p class="body-lg mt-8">
-        Tessa works on the National Electricity Market, Western Australia's grid and the distribution networks. People
-        ask her in the browser, by email, in Microsoft Teams or from their own AI tools, and get the same answers in
-        each.
+        An energy agent is a language model given the right documents, live data, modelling tools and rules to keep.
+        These cover the National Electricity Market, Western Australia's grid and the distribution networks.
       </p>
     </div>
     <div class="mt-16 grid gap-px overflow-hidden rounded-2xl border border-bone-400/10 bg-bone-400/10 sm:grid-cols-2" data-reveal-stagger>
@@ -67,9 +66,15 @@ const scenes = [
       ))}
     </div>
 
-    <div class="mt-20 flex flex-wrap gap-4" data-reveal>
-      <a href={`${TESSA}/#answers`} target="_blank" rel="noopener" class="pill">Read three of her answers</a>
-      <a href={`${TESSA}/sources`} target="_blank" rel="noopener" class="pill-outline">See what she reads</a>
-    </div>
+    <aside id="tessa" class="mt-24 rounded-2xl border border-bone-400/20 bg-ink-800 p-8 sm:p-10" data-reveal>
+      <p class="eyebrow">One working today</p>
+      <div class="mt-4 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-12">
+        <p class="body-lg max-w-narrow">
+          Tessa Holt is AgenticGrid's AI energy analyst. People ask her in the browser, by email, in Microsoft Teams or
+          from their own AI tools.
+        </p>
+        <a href={TESSA} target="_blank" rel="noopener" class="pill justify-self-start whitespace-nowrap">Meet Tessa</a>
+      </div>
+    </aside>
   </div>
 </section>
