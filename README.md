@@ -1,6 +1,6 @@
 # philipbeadle.life
 
-Manifesto-style personal site for Philip Beadle — founder, AgenticScale.ai; co-founder, AgenticGrid Foundation; 7-year Holochain core alum.
+Philip Beadle's site: AI agents for the energy system.
 
 Built with Astro + Tailwind. Single static page; deploys anywhere (Vercel, Netlify, Cloudflare Pages, Holo Pages once available).
 
@@ -19,4 +19,4 @@ Static site — `dist/` is the deployable artefact. Default Astro config; no pla
 
 ## Editing content
 
-All page content lives in [`src/pages/index.astro`](src/pages/index.astro) and the section components under [`src/components/`](src/components/). The design tokens (colours, fonts, spacing) live in [`tailwind.config.cjs`](tailwind.config.cjs).
+Shared links, captions and data credits are in [`src/data/site.ts`](src/data/site.ts); keep the credits word for word. Page content lives in [`src/pages/index.astro`](src/pages/index.astro) and the section components under [`src/components/`](src/components/). The design tokens (colours, fonts, spacing) live in [`tailwind.config.cjs`](tailwind.config.cjs).

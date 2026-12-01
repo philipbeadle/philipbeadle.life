@@ -31,10 +31,11 @@ module.exports = {
       fontFamily: {
         display: ['"Space Grotesk Variable"', 'Space Grotesk', 'system-ui', 'sans-serif'],
         sans: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        // Small labels. JetBrains Mono was never loaded, so it fell back to Courier.
+        mono: ['"Inter Variable"', 'Inter', 'system-ui', 'sans-serif'],
       },
       letterSpacing: {
-        widest: '0.25em',
+        widest: '0.1em',
       },
       maxWidth: {
         prose: '38rem',

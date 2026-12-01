@@ -7,6 +7,7 @@
 
 @layer base {
   html {
+    scroll-padding-top: 4rem;
     @apply bg-ink-900 text-bone-100 antialiased;
     font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
     font-feature-settings: 'ss01', 'cv11';
@@ -37,7 +38,7 @@
 
 @layer components {
   .eyebrow {
-    @apply font-mono uppercase text-[11px] tracking-widest text-bone-400;
+    @apply font-mono uppercase text-[11px] tracking-widest text-bone-300;
   }
   .chapter-marker {
     @apply font-display text-[6rem] leading-none text-ink-500 select-none;
@@ -62,6 +63,9 @@
   }
   .pill-outline {
     @apply inline-flex items-center gap-2 rounded-full border border-bone-400/40 text-bone-100 px-5 py-2.5 font-mono text-xs uppercase tracking-widest hover:border-mint hover:text-mint transition-colors;
+  }
+  .link {
+    @apply underline decoration-bone-400 underline-offset-4 hover:text-mint;
   }
   .hairline {
     @apply h-px w-full bg-gradient-to-r from-transparent via-bone-400/20 to-transparent;

@@ -1,0 +1,17 @@
+---
+import { clips, type ClipId } from '../data/site';
+interface Props { id: ClipId; class?: string; eager?: boolean }
+const { id, class: cls = '', eager = false } = Astro.props;
+---
+<video
+  class={`h-full w-full object-cover ${cls}`}
+  data-clip
+  poster={`/media/${id}.jpg`}
+  src={`/media/${id}.mp4`}
+  muted
+  loop
+  playsinline
+  preload={eager ? 'metadata' : 'none'}
+  role="img"
+  aria-label={clips[id].alt}
+></video>

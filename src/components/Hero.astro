@@ -1,63 +1,36 @@
 ---
+import Clip from './Clip.astro';
+import { clips } from '../data/site';
 ---
-<section id="top" class="relative overflow-hidden pt-40 pb-32 sm:pt-48 sm:pb-40">
-  <div class="absolute inset-0 grid-bg opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"></div>
-  <div class="absolute inset-x-0 top-1/3 -z-10 mx-auto h-[40rem] w-[40rem] rounded-full bg-mint/[0.08] blur-[120px]"></div>
+<section id="top" class="relative flex min-h-[100svh] flex-col justify-end overflow-hidden pb-14 pt-40">
+  <div class="absolute inset-0"><Clip id="hero" eager /></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/40 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-ink-900/75 via-ink-900/25 to-transparent"></div>
 
-  <div class="relative mx-auto max-w-wide px-6 sm:px-10">
-    <p class="eyebrow mb-8" data-reveal>
+  <div class="relative mx-auto w-full max-w-wide px-6 sm:px-10">
+    <p class="eyebrow mb-6 !text-bone-200">
       <span class="text-mint">●</span>
-      <span class="ml-2">Engineer · Founder · Co-founder, AgenticGrid Foundation</span>
+      <span class="ml-2">Philip Beadle · AgenticGrid</span>
     </p>
-
-    <h1 class="display-h1 max-w-4xl" data-reveal style="transition-delay:80ms">
-      Building the operating&nbsp;system
+    <h1 class="display-h1 max-w-4xl">
+      AI agents for the
       <br class="hidden sm:block" />
-      <span class="text-mint">for the energy transformation.</span>
+      <span class="text-mint">energy system.</span>
     </h1>
-
-    <p class="body-lg mt-10 max-w-narrow" data-reveal style="transition-delay:160ms">
-      I'm Philip Beadle. I spent five years on the <a class="text-bone-50 underline decoration-mint/50 decoration-2 underline-offset-4 hover:decoration-mint" href="https://www.holochain.org" target="_blank" rel="noopener">Holochain</a> core team building agent-centric protocols. In 2022 I was part of the team that started <a class="text-bone-50 underline decoration-mint/50 decoration-2 underline-offset-4 hover:decoration-mint" href="https://ioen.tech" target="_blank" rel="noopener">IOEN</a> — the Internet of Energy Network — applying that thinking to grids. Today I lead <span class="text-bone-50">AgenticScale.ai</span> and its <span class="text-bone-50">AgenticGrid.ai</span> platform, shipping AI-powered simulations that let every stakeholder in the energy transformation work together.
+    <p class="mt-8 max-w-narrow text-base leading-relaxed text-bone-100 sm:text-lg">
+      I'm Philip Beadle. I spent five years on the Holochain core team building agent-centric protocols. In 2022 I was
+      part of the team that started IOEN, the Internet of Energy Network, applying that thinking to grids. Today, with
+      AgenticGrid, I build AI agents that work on Australia's electricity system, with the people who run networks.
     </p>
-
-    <div class="mt-12 flex flex-wrap items-center gap-4" data-reveal style="transition-delay:240ms">
+    <div class="mt-10 flex flex-wrap items-center gap-4">
       <a href="#thesis" class="pill">Read the thesis</a>
       <a href="#contact" class="pill-outline">Work with me</a>
     </div>
-
-    <ol class="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-bone-400/10 bg-bone-400/10 lg:grid-cols-4" data-reveal-stagger>
-      <li class="flex min-h-[12rem] flex-col bg-ink-900 p-8 transition-colors hover:bg-ink-800">
-        <span class="font-mono text-[11px] uppercase tracking-widest text-mint">01</span>
-        <div class="mt-auto pt-8">
-          <p class="eyebrow">Tenure</p>
-          <p class="mt-2 font-display text-2xl text-bone-50 sm:text-3xl">30 years</p>
-          <p class="body mt-1 text-sm">Pro coding since the '90s</p>
-        </div>
-      </li>
-      <li class="flex min-h-[12rem] flex-col bg-ink-900 p-8 transition-colors hover:bg-ink-800">
-        <span class="font-mono text-[11px] uppercase tracking-widest text-mint">02</span>
-        <div class="mt-auto pt-8">
-          <p class="eyebrow">Holochain core</p>
-          <p class="mt-2 font-display text-2xl text-bone-50 sm:text-3xl">5 years</p>
-          <p class="body mt-1 text-sm">Agent-centric protocols</p>
-        </div>
-      </li>
-      <li class="flex min-h-[12rem] flex-col bg-ink-900 p-8 transition-colors hover:bg-ink-800">
-        <span class="font-mono text-[11px] uppercase tracking-widest text-mint">03</span>
-        <div class="mt-auto pt-8">
-          <p class="eyebrow">Microsoft MVP</p>
-          <p class="mt-2 font-display text-2xl text-bone-50 sm:text-3xl">5 years</p>
-          <p class="body mt-1 text-sm">Plus Wiley author</p>
-        </div>
-      </li>
-      <li class="flex min-h-[12rem] flex-col bg-ink-900 p-8 transition-colors hover:bg-ink-800">
-        <span class="font-mono text-[11px] uppercase tracking-widest text-mint">04</span>
-        <div class="mt-auto pt-8">
-          <p class="eyebrow">Now</p>
-          <p class="mt-2 font-display text-2xl text-bone-50 sm:text-3xl">AgenticGrid</p>
-          <p class="body mt-1 text-sm">RACE for 2030 project</p>
-        </div>
-      </li>
-    </ol>
+    <div class="mt-14 flex items-end justify-between gap-6">
+      <p class="max-w-prose text-xs leading-relaxed text-bone-200">
+        {clips.hero.place}. {clips.hero.caption} <a href="#credits" class="link">Whose data</a>
+      </p>
+      <button type="button" data-clip-toggle class="shrink-0 font-mono text-[11px] uppercase tracking-widest text-bone-300 hover:text-mint">Pause film</button>
+    </div>
   </div>
 </section>
