@@ -1,0 +1,36 @@
+---
+const rows = [
+  ['2023 to now', 'AgenticGrid · AgenticScale.ai'],
+  ['2024', 'Ask The Energy System · RACE for 2030'],
+  ['2022', 'IOEN · founding team'],
+  ['2021', 'Xienta'],
+  ['2017 to 2021', 'Holochain / Holo · core team'],
+  ['2017 to 2018', 'Elabor8'],
+  ['2014 to 2017', 'Odecee (Cognizant Digital Business)'],
+  ['2009 to 2014', 'Planit Software Testing'],
+  ['2005 to 2009', 'Readify · principal consultant'],
+  ['2002 onwards', 'DNN · co-creator'],
+  ['2000 to 2004', 'Nexxus Systems International · founder'],
+  ['1993 to 1997', 'BEng (Hons), Chemical · Curtin'],
+];
+const also = ['Microsoft MVP, five years', 'Author, Silverlight for Dummies (Wiley, 2010)', 'ANZ Consumer Digital Excellence'];
+---
+<section id="background" class="screen">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">Background</p>
+      <h2 class="display-h2 mt-4">An engineer first. Thirty years of software.</h2>
+    </div>
+    <dl class="mt-8 grid gap-x-12 lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-6">
+      {rows.map(([year, role]) => (
+        <div class="flex gap-5 border-t border-bone-400/20 py-3">
+          <dt class="w-28 shrink-0 text-sm leading-7 text-mint">{year}</dt>
+          <dd class="text-lg text-bone-100 xl:text-xl">{role}</dd>
+        </div>
+      ))}
+    </dl>
+    <ul class="mt-8 flex flex-wrap gap-3">
+      {also.map((a) => <li class="rounded-full border border-bone-400/40 px-5 py-2 text-base text-bone-100">{a}</li>)}
+    </ul>
+  </div>
+</section>

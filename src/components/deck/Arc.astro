@@ -1,0 +1,25 @@
+---
+const stages = [
+  { period: '2017 to 2021', title: 'Holochain core', points: ['Five years in the protocol', 'Agent-centric thinking'] },
+  { period: '2022', title: 'IOEN', points: ['Founding team', 'Holochain thinking meets the grid'] },
+  { period: '2024 to 2026', title: 'RACE for 2030', points: ['Three projects with Monash', 'First one built on Holochain'] },
+  { period: 'Now', title: 'AI energy agents', points: ['Real work on the energy system', 'Corrected by the experts'] },
+];
+---
+<section id="arc" class="screen">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">The Arc</p>
+      <h2 class="display-h2 mt-4">Every step has been pointing here.</h2>
+    </div>
+    <ol class="cards sm:grid-cols-2 lg:grid-cols-4">
+      {stages.map((s) => (
+        <li class="card">
+          <p class="eyebrow !text-mint">{s.period}</p>
+          <h3 class="card-title">{s.title}</h3>
+          <ul class="points">{s.points.map((p) => <li>{p}</li>)}</ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
