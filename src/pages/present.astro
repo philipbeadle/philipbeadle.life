@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/deck/Hero.astro';
+import Arc from '../components/deck/Arc.astro';
+import Thesis from '../components/deck/Thesis.astro';
+import Loop from '../components/deck/Loop.astro';
+import Work from '../components/deck/Work.astro';
+import Background from '../components/deck/Background.astro';
+import { EMAIL } from '../data/site';
+---
+<Base title="Philip Beadle: presentation" noindex>
+  <main class="deck">
+    <Hero />
+    <Arc />
+    <Thesis />
+    <Work />
+    <Loop />
+    <Background />
+    <section id="contact" class="screen">
+      <div class="inner text-center">
+        <h2 class="display-h1">Tell me what your experts <span class="text-mint">keep being asked.</span></h2>
+        <p class="mt-10 text-2xl text-bone-100">{EMAIL}</p>
+        <p class="mt-3 text-2xl text-bone-100">philipbeadle.life</p>
+      </div>
+    </section>
+  </main>
+  <div id="deck-bar" class="fixed bottom-3 right-4 z-40 flex items-center gap-4 rounded-full bg-ink-900/70 px-4 py-2 text-sm text-bone-300 transition-opacity">
+    <button type="button" data-go="-1" aria-label="Previous slide" class="px-1 hover:text-mint">←</button>
+    <span data-count></span>
+    <button type="button" data-go="1" aria-label="Next slide" class="px-1 hover:text-mint">→</button>
+    <button type="button" data-full class="hover:text-mint">Full screen (F)</button>
+    <a href="/" class="hover:text-mint">Exit (Esc)</a>
+  </div>
+  <script is:inline>
+    (() => {
+      const root = document.documentElement;
+      root.style.scrollSnapType = 'y mandatory';
+      root.style.scrollPaddingTop = '0';
+      const slides = [...document.querySelectorAll('.deck > section')];
+      const count = document.querySelector('[data-count]');
+      const bar = document.getElementById('deck-bar');
+      let at = Math.max(0, slides.findIndex((s) => '#' + s.id === location.hash));
+      const show = () => (count.textContent = at + 1 + ' / ' + slides.length);
+      const go = (i) => {
+        at = Math.min(slides.length - 1, Math.max(0, i));
+        slides[at].scrollIntoView();
+        history.replaceState(null, '', '#' + slides[at].id);
+        show();
+      };
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.isIntersecting) { at = slides.indexOf(e.target); show(); }
+      }), { rootMargin: '-49% 0px -49% 0px' });
+      slides.forEach((s) => io.observe(s));
+      const full = () => (document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen().catch(() => {}));
+      document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => { go(at + Number(b.dataset.go)); b.blur(); }));
+      document.querySelector('[data-full]').addEventListener('click', (e) => { full(); e.currentTarget.blur(); });
+      addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        if (e.key === ' ' && e.target.closest('button, a')) return;
+        const k = e.key;
+        if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) go(at + 1);
+        else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) go(at - 1);
+        else if (k === 'Home') go(0);
+        else if (k === 'End') go(slides.length - 1);
+        else if (k === 'f' || k === 'F') full();
+        else if (k === 'Escape' && !document.fullscreenElement) location.href = '/';
+        else return;
+        e.preventDefault();
+      });
+      // The bar fades while the pointer is still
+      let t;
+      const wake = () => { bar.style.opacity = 1; clearTimeout(t); t = setTimeout(() => (bar.style.opacity = 0), 2500); };
+      ['pointermove', 'touchstart', 'focusin'].forEach((n) => addEventListener(n, wake));
+      wake();
+      show();
+    })();
+  </script>
+</Base>

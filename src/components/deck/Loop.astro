@@ -1,0 +1,29 @@
+---
+const stages = [
+  { t: 'Comprehend', b: 'The agent makes something you can watch or walk through.' },
+  { t: 'Validate', b: 'A second method, then a named expert, says where it is wrong.' },
+  { t: 'Evolve', b: 'The correction changes the agent, with a check to prove it.' },
+  { t: 'Communicate', b: 'It goes to the people it is about: tell us where this is wrong.' },
+];
+const rules = ['No claim without its source', 'Every number has its time', '“I don’t know” before a guess', 'Figures worked out twice', 'People credited by name'];
+---
+<section id="loop" class="screen">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">How I work: CVEC</p>
+      <h2 class="display-h2 mt-4">A loop that puts experts in charge.</h2>
+    </div>
+    <ol class="cards sm:grid-cols-2 lg:grid-cols-4">
+      {stages.map((s, i) => (
+        <li class="card">
+          <p class="eyebrow !text-mint">{i + 1}</p>
+          <h3 class="card-title">{s.t}</h3>
+          <p class="mt-4 text-lg leading-snug text-bone-100 lg:text-[1.375rem]">{s.b}</p>
+        </li>
+      ))}
+    </ol>
+    <ul class="mt-10 flex flex-wrap gap-3" aria-label="Rules I hold an energy agent to">
+      {rules.map((r) => <li class="rounded-full border border-bone-400/40 px-5 py-2 text-lg text-bone-100">{r}</li>)}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,47 @@
+---
+import { ASK, MICROGRIDS, RACE, TESSA } from '../../data/site';
+// People are credited as RACE's final report (772) and project pages (0928, 1116) name them.
+const race = [
+  {
+    year: '2024', code: '24.NT6.R.772', title: 'Ask The Energy System',
+    points: ['Ask in your own words', 'Holochain, Unity interface', 'With RedGrid'],
+    people: 'Markus Wagner, Hao Wang, Terrance Mak (Monash); Simon Wilson, Jason Clark (RedGrid)',
+    link: ASK, linkLabel: 'Final report',
+  },
+  {
+    year: '2025 to 2026', code: '24.NT6.R.0928', title: 'AgenticGrid',
+    points: ["Broken Hill, modelled", 'Host: Essential Energy', 'Funder: Transgrid'],
+    people: 'Chief investigator: Markus Wagner (Monash)',
+    link: RACE, linkLabel: 'Project page',
+  },
+  {
+    year: '2026', code: '1116', title: 'Remote microgrids',
+    points: ['Tibooburra and Ivanhoe', 'Battery, solar, back-up sizing', 'Indicative proof of concept'],
+    people: 'Chief investigators: Markus Wagner (Monash, lead), Phil Beadle',
+    link: MICROGRIDS, linkLabel: 'Project page',
+  },
+];
+---
+<section id="work" class="screen">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">The work</p>
+      <h2 class="display-h2 mt-4">Three RACE for 2030 projects with Monash.</h2>
+    </div>
+    <ol class="cards lg:grid-cols-3">
+      {race.map((r) => (
+        <li class="card">
+          <p class="eyebrow flex justify-between"><span class="text-mint">{r.year}</span><span>{r.code}</span></p>
+          <h3 class="card-title">{r.title}</h3>
+          <ul class="points">{r.points.map((p) => <li>{p}</li>)}</ul>
+          <p class="mt-4 text-base leading-snug text-bone-200">{r.people}</p>
+          <a href={r.link} target="_blank" rel="noopener" class="mt-auto pt-3 text-base text-bone-100 hover:text-mint">{r.linkLabel} <span aria-hidden="true">↗</span></a>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-5 text-lg text-bone-100">
+      Working today: <a href={TESSA} target="_blank" rel="noopener" class="link">Tessa Holt, AgenticGrid's AI energy analyst ↗</a>
+      <span class="block text-sm text-bone-300 sm:float-right sm:inline">Organisations named as facts, not endorsements</span>
+    </p>
+  </div>
+</section>

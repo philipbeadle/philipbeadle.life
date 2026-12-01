@@ -64,6 +64,37 @@
   .pill-outline {
     @apply inline-flex items-center gap-2 rounded-full border border-bone-400/40 text-bone-100 px-5 py-2.5 font-mono text-xs uppercase tracking-widest hover:border-mint hover:text-mint transition-colors;
   }
+  /* Presentation mode (/present): one section, one slide */
+  .deck .screen {
+    @apply relative flex min-h-[100svh] snap-start flex-col justify-center py-10 lg:py-6;
+  }
+  .deck .inner {
+    @apply mx-auto w-full max-w-[80rem] px-6 sm:px-10;
+  }
+  .deck .max-w-wide {
+    max-width: 80rem;
+  }
+  .deck .eyebrow {
+    @apply text-[14px];
+  }
+  .deck .display-h1 {
+    @apply xl:text-8xl;
+  }
+  .deck .display-h2 {
+    @apply xl:text-[3.5rem];
+  }
+  .deck .cards {
+    @apply mt-8 grid gap-px overflow-hidden rounded-2xl border border-bone-400/20 bg-bone-400/20;
+  }
+  .deck .card {
+    @apply flex flex-col bg-ink-900 p-7;
+  }
+  .deck .card-title {
+    @apply mt-4 font-display text-2xl leading-tight tracking-tight text-bone-50 lg:text-[1.75rem];
+  }
+  .deck .points {
+    @apply mt-5 list-disc space-y-3 pl-6 text-lg leading-snug text-bone-100 marker:text-mint lg:text-[1.375rem];
+  }
   .link {
     @apply underline decoration-bone-400 underline-offset-4 hover:text-mint;
   }
