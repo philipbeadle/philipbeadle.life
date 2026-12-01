@@ -1,10 +1,10 @@
 ---
-import { RACE } from '../data/site';
+import { RACE, TESSA } from '../data/site';
 const projects = [
   {
-    label: 'Now', title: 'Agents for the energy system',
-    summary: "Answers on the market, the rules and the networks, with sources. Models of distribution areas, remote microgrid assessments, system models and Lights On, the models as towns you can walk through.",
-    meta: 'AgenticGrid', link: '#agents', linkLabel: 'What they do',
+    label: 'Now', title: 'AI energy agents',
+    summary: "Agents that answer from the source, model distribution areas and remote microgrids, and turn the models into towns you can walk through. One working today is Tessa Holt, AgenticGrid's AI energy analyst.",
+    meta: 'AgenticGrid', link: TESSA, linkLabel: 'See one working',
   },
   {
     label: '2025 to 2026', title: 'AgenticGrid in RACE for 2030',
@@ -34,7 +34,7 @@ const projects = [
           </div>
           <div class="font-mono text-[11px] uppercase tracking-widest text-bone-300 lg:text-right">
             <p>{p.meta}</p>
-            <a href={p.link} target={p.link.startsWith("#") ? undefined : "_blank"} rel="noopener" class="mt-2 inline-flex items-center gap-2 text-bone-100 hover:text-mint">{p.linkLabel} <span aria-hidden="true">{p.link.startsWith("#") ? "↑" : "↗"}</span></a>
+            <a href={p.link} target="_blank" rel="noopener" class="mt-2 inline-flex items-center gap-2 text-bone-100 hover:text-mint">{p.linkLabel} <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       ))}

@@ -1,0 +1,44 @@
+---
+const frames = [
+  {
+    audience: 'For market bodies and regulators',
+    headline: 'Answers you can actually cite.',
+    body: "I build agents that read the Rules, the procedures and plans, the determinations and the distributors' own reports, and follow the market's published data. Answers cite their documents, and numbers carry their source and time. When the answer isn't there, the agent says so.",
+  },
+  {
+    audience: 'For network operators',
+    headline: 'A model you can run forward.',
+    body: 'Working models of distribution areas, from the zone substation down to every premise. Run a day as it happened, then the same day with more rooftop solar, home batteries or electric cars, and see the substation peak and the voltage street by street.',
+  },
+  {
+    audience: 'For the experts',
+    headline: 'The agent makes the work. You make the agent.',
+    body: 'People who know the system say where the work is wrong, in their own words. What they correct changes the agent, with a check that failed before and passes after.',
+  },
+];
+---
+<section id="thesis" class="relative border-t border-bone-400/10 py-28 sm:py-36">
+  <div class="mx-auto max-w-wide px-6 sm:px-10">
+    <div class="flex items-start justify-between gap-12">
+      <div class="max-w-narrow" data-reveal>
+        <p class="eyebrow">The Thesis</p>
+        <h2 class="display-h2 mt-6">
+          Three ways to read the same system.
+        </h2>
+        <p class="body-lg mt-8">
+          What I build serves a different but equally critical function depending on who's looking at it. The thesis is the same in every case: AI agents that let every stakeholder in the energy transformation work together.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-20 grid gap-px overflow-hidden rounded-2xl border border-bone-400/10 bg-bone-400/10 lg:grid-cols-3" data-reveal-stagger>
+      {frames.map((frame) => (
+        <article class="flex flex-col bg-ink-900 p-10">
+          <p class="eyebrow">{frame.audience}</p>
+          <h3 class="display-h3 mt-6">{frame.headline}</h3>
+          <p class="body mt-6">{frame.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
