@@ -5,6 +5,11 @@ export const LINKEDIN = 'https://www.linkedin.com/in/philipbeadle';
 export const RACE =
   'https://www.racefor2030.com.au/project/agenticgrid-ai-breaking-the-barriers-with-ai-assisted-energy-modelling/';
 
+export const MICROGRIDS =
+  'https://www.racefor2030.com.au/project/agenticgrid-ai-essential-energy-case-study/';
+export const ASK =
+  'https://www.racefor2030.com.au/content/uploads/FINAL-0772-Ask-the-energy-Final-report.pdf';
+
 // The caption and credit travel with the picture. They are the ones cleared for Tessa's public pages:
 // keep the credits word for word (web/public/media.json in her repo).
 export const clips = {

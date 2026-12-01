@@ -1,15 +1,30 @@
 ---
-import { RACE, TESSA } from '../data/site';
+import { ASK, MICROGRIDS, RACE, TESSA } from '../data/site';
+const race = [
+  {
+    n: '1', year: '2024', code: '24.NT6.R.772', title: 'Ask The Energy System',
+    body: 'GridGuru, a prototype you could ask about the grid in your own words, built on Holochain with a Unity interface. With Monash University and RedGrid, starting as a four-month feasibility project in January 2024.',
+    people: 'Project team in the final report: Markus Wagner, Hao Wang and Terrance Mak (Monash); Simon Wilson and Jason Clark (RedGrid).',
+    link: ASK, linkLabel: 'Final report',
+  },
+  {
+    n: '2', year: '2025 to 2026', code: '24.NT6.R.0928', title: 'Breaking the barriers with AI-assisted energy modelling',
+    body: "AgenticGrid, building on Ask The Energy System. Broken Hill's network was modelled in it, with Essential Energy as host network and Transgrid as industry funder.",
+    people: 'Chief investigator: Markus Wagner (Monash).',
+    link: RACE, linkLabel: 'Project page',
+  },
+  {
+    n: '3', year: '2026', code: '1116', title: 'Essential Energy case study',
+    body: 'Remote microgrids for Tibooburra and Ivanhoe: battery, solar and back-up generation sized on models built from the network and consumption data. An indicative proof of concept, completed in July 2026.',
+    people: 'Chief investigators: Markus Wagner (Monash, lead) and Phil Beadle.',
+    link: MICROGRIDS, linkLabel: 'Project page',
+  },
+];
 const projects = [
   {
     label: 'Now', title: 'AI energy agents',
     summary: "Agents that answer from the source, model distribution areas and remote microgrids, and turn the models into towns you can walk through. One working today is Tessa Holt, AgenticGrid's AI energy analyst.",
     meta: 'AgenticGrid', link: TESSA, linkLabel: 'See one working',
-  },
-  {
-    label: '2025 to 2026', title: 'AgenticGrid in RACE for 2030',
-    summary: "Project 24.NT6.R.0928, July 2025 to May 2026, with Monash University as research partner (chief investigator Markus Wagner), Essential Energy as host network and Transgrid as industry funder. Broken Hill's network was modelled in it. Remote microgrid assessments for Ivanhoe and Tibooburra were done in RACE for 2030 project 1116.",
-    meta: 'RACE for 2030', link: RACE, linkLabel: 'Project page',
   },
   {
     label: '2022', title: 'IOEN, the Internet of Energy Network',
@@ -24,6 +39,21 @@ const projects = [
       <p class="eyebrow">The work</p>
       <h2 class="display-h2 mt-6">Built with the people who run networks.</h2>
     </div>
+    <div id="race" class="mt-16" data-reveal>
+      <h3 class="display-h3">Three RACE for 2030 projects with Monash University</h3>
+    </div>
+    <ol class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-bone-400/10 bg-bone-400/10 lg:grid-cols-3" data-reveal-stagger>
+      {race.map((r) => (
+        <li class="flex flex-col bg-ink-900 p-8">
+          <p class="flex justify-between font-mono text-[11px] uppercase tracking-widest"><span class="text-mint">{r.year}</span><span class="text-bone-300">{r.code}</span></p>
+          <h4 class="mt-6 font-display text-xl leading-tight tracking-tight text-bone-50 sm:text-2xl">{r.title}</h4>
+          <p class="body mt-4 text-sm">{r.body}</p>
+          <p class="mt-4 text-sm leading-relaxed text-bone-200">{r.people}</p>
+          <a href={r.link} target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[11px] uppercase tracking-widest text-bone-100 hover:text-mint">{r.linkLabel} <span aria-hidden="true">↗</span></a>
+        </li>
+      ))}
+    </ol>
+
     <div class="mt-16 divide-y divide-bone-400/10 border-y border-bone-400/10" data-reveal-stagger>
       {projects.map((p) => (
         <article class="grid gap-6 py-10 lg:grid-cols-[9rem_1fr_11rem] lg:items-baseline lg:gap-10">
