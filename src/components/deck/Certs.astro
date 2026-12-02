@@ -1,0 +1,26 @@
+---
+import { certs } from '../../data/certs';
+---
+<section id="certs" class="screen">
+  <div class="inner">
+    <div>
+      <p class="eyebrow">Microsoft certification</p>
+      <h2 class="display-h2 mt-4">From .NET in 2004 to <span class="text-mint">Azure and AI.</span></h2>
+    </div>
+    <div class="mt-10 grid gap-x-16 gap-y-10 lg:grid-cols-2">
+      {certs.map((c) => (
+        <div>
+          <p class="text-xl text-bone-300">{c.group}</p>
+          <ul class="mt-4">
+            {c.items.map((i) => (
+              <li class="flex gap-6 border-t border-bone-400/20 py-3">
+                <span class="w-20 shrink-0 text-lg leading-7 text-mint">{i.code}</span>
+                <span class="text-lg leading-7 text-bone-100 xl:text-xl">{i.name} <span class="text-bone-400">· {i.date.split(' ')[1]}</span></span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
