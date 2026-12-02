@@ -22,3 +22,5 @@ export const clips = {
   },
 } as const;
 export type ClipId = keyof typeof clips;
+
+export const MS_LEARN = 'https://learn.microsoft.com/en-au/users/philipbeadle-1117/credentials/exams?tab=credentials-tab';

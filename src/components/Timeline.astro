@@ -1,4 +1,6 @@
 ---
+import { MS_LEARN } from '../data/site';
+
 const rows = [
   { year: '2023 to now', role: 'AgenticGrid · AgenticScale.ai', detail: 'AI agents for the energy system. Two RACE for 2030 projects with Monash University, then agents that work across the market, the rules and the networks.' },
   { year: '2024', role: 'Ask The Energy System · RACE for 2030', detail: 'GridGuru, a prototype AI energy platform built on Holochain, with Monash University and RedGrid.' },
@@ -12,6 +14,20 @@ const rows = [
   { year: '2002 onwards', role: 'Co-creator · DNN', detail: 'One of the original .NET open-source projects. Wrote "Silverlight for Dummies" (Wiley, 2010). Microsoft MVP × 5 years.' },
   { year: '2000 to 2004', role: 'Founder · Nexxus Systems International', detail: 'Web and ISP solutions. Sold to Byte in 2004.' },
   { year: '1993 to 1997', role: 'Bachelor of Engineering (Honours), Chemical Engineering · Curtin University', detail: 'Why I think in systems and feedback loops as well as code.' },
+];
+
+const certs = [
+  { group: 'Azure and AI', items: [
+    { code: 'AI-900', name: 'Microsoft Azure AI Fundamentals', date: 'August 2023' },
+    { code: 'AZ-204', name: 'Developing Solutions for Microsoft Azure', date: 'August 2021' },
+    { code: 'AZ-900', name: 'Microsoft Azure Fundamentals', date: 'July 2021' },
+  ] },
+  { group: '.NET and SQL Server', items: [
+    { code: '98-372', name: '.NET Fundamentals', date: 'November 2013' },
+    { code: '70-310', name: 'XML Web Services and Server Components with Visual Basic .NET', date: 'October 2004' },
+    { code: '70-229', name: 'Designing and Implementing Databases with SQL Server 2000 Enterprise Edition', date: 'September 2004' },
+    { code: '70-305', name: 'Web Applications with Visual Basic .NET and Visual Studio .NET', date: 'August 2004' },
+  ] },
 ];
 ---
 <section id="background" class="relative border-t border-bone-400/10 py-28 sm:py-36">
@@ -53,6 +69,30 @@ const rows = [
         <p class="display-h3 mt-4 text-lg">ANZ Consumer Digital Excellence</p>
         <p class="body mt-3 text-sm">Readify Summit Club · Victorian Govt ICT Showcase.</p>
       </div>
+    </div>
+
+    <div class="mt-16" data-reveal>
+      <p class="eyebrow">Microsoft certification</p>
+      <p class="body mt-4 max-w-narrow">Microsoft exams passed, from .NET in 2004 to Azure and AI.</p>
+      <div class="mt-8 grid gap-12 lg:grid-cols-2">
+        {certs.map((c) => (
+          <div>
+            <p class="display-h3 text-lg">{c.group}</p>
+            <ul class="mt-4 divide-y divide-bone-400/10 border-y border-bone-400/10">
+              {c.items.map((i) => (
+                <li class="grid grid-cols-[4.5rem_1fr] gap-4 py-4">
+                  <span class="text-sm leading-6 text-mint">{i.code}</span>
+                  <span>
+                    <span class="block text-sm leading-6 text-bone-100">{i.name}</span>
+                    <span class="block text-xs text-bone-400">{i.date}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <a href={MS_LEARN} target="_blank" rel="noopener" class="mt-8 inline-block text-sm text-mint underline-offset-4 hover:underline">Check them on Microsoft Learn ↗</a>
     </div>
   </div>
 </section>
